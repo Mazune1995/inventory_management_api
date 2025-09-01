@@ -20,3 +20,20 @@ from django.urls import path
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from equipment_maintenance import views
+
+router = DefaultRouter()
+router.register('users', views.UserViewSet)
+router.register('departments', views.DepartmentViewSet)
+router.register('equipments', views.EquipmentViewSet)
+router.register('maintenance', views.MaintenanceRecordViewSet)
+router.register('logs', views.ActivityLogViewSet)
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
+]
+
